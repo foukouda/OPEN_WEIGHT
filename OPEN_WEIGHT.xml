@@ -115,8 +115,8 @@ Fixed
 -   Connectors not linked to ADC in schematic
 
 -   AD7190 solder-mask bridges</textvar>
-    <textvar name="RELEASE_DATE">24-Oct-2026</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-10-24</textvar>
+    <textvar name="RELEASE_DATE">29-Nov-2026</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-11-29</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased</textvar>
     <textvar name="REVISION">+ (Unreleased)</textvar>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
