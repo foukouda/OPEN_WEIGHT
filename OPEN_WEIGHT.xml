@@ -39,10 +39,10 @@
 4)	SURFACE FINISH: IMMERSION GOLD
 
 5)	SOLDERMASK ON BOTH SIDES OF THE BOARD SHALL 
-	BE LPI, COLOR BLACK.
+	BE LPI, COLOR RED.
 
 6)	SILK SCREEN LEGEND TO BE APPLIED PER LAYER 
-	STACKUP USING YELLOW NON-CONDUCTIVE EPOXY INK.
+	STACKUP USING WHITE NON-CONDUCTIVE EPOXY INK.
 
 7)	ALL VIAS ARE TENTED ON BOTH SIDES UNLESS 
 	SOLDERMASK OPENED IN GERBER.
@@ -74,7 +74,7 @@
 11)	REFER TO IMPEDANCE TABLE FOR IMPEDANCE CONTROL REQUIREMENTS.
 
 12)	CONFIRM SPACE WIDTHS AND SPACINGS.</textvar>
-    <textvar name="GIT_HASH_PCB">ea7f156</textvar>
+    <textvar name="GIT_HASH_PCB">a760d86</textvar>
     <textvar name="GIT_HASH_SCH">ea7f156</textvar>
     <textvar name="GIT_URL">https://github.com/foukouda/OPEN_WEIGHT</textvar>
     <textvar name="PROJECT_NAME">OPEN_WEIGHT</textvar>
@@ -108,6 +108,8 @@ Changed
 
 -   3D animation re-rendered with kicad-cli, OPEN_PHASE style
 
+-   Solder mask red (JLCPCB), silkscreen white
+
 ___________________________________
 
 Fixed
@@ -115,8 +117,8 @@ Fixed
 -   Connectors not linked to ADC in schematic
 
 -   AD7190 solder-mask bridges</textvar>
-    <textvar name="RELEASE_DATE">29-Nov-2026</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-11-29</textvar>
+    <textvar name="RELEASE_DATE">11-Dec-2026</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-11</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased</textvar>
     <textvar name="REVISION">+ (Unreleased)</textvar>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
