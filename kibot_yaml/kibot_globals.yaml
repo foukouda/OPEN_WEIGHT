@@ -9,6 +9,12 @@ global:
   dnp_cross_top_layer: '@LAYER_DNP_TOP@'
   dnp_cross_bottom_layer: '@LAYER_DNP_BOTTOM@'
   disable_kicad_cross_on_fab: true
+  # The stackup uses a custom red (#A0141CF0, close to the JLCPCB red; the KiCad 'Red' preset renders orange);
+  # these names are what the fabrication notes print instead of the hex value.
+  solder_mask_color_top: red
+  solder_mask_color_bottom: red
+  silk_screen_color_top: white
+  silk_screen_color_bottom: white
   extra_pth_drill: 0 # for annular ring computation.
   filters:
     # 'KiCad config without environment.vars section'

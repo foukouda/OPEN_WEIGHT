@@ -22,6 +22,7 @@ Keep entries short: the `[Unreleased]` section is printed on the schematic Revis
 -   Boost and LDO sheets merged into Power Supply - Analog Rails (page 5)
 -   Bottom silkscreen: test point tags, J1 pinout, load-cell wiring panel
 -   3D animation re-rendered with kicad-cli, OPEN_PHASE style
+-   Solder mask red (JLCPCB), silkscreen white
 
 ### Fixed
 

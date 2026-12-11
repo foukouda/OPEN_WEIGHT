@@ -50,7 +50,7 @@
 		(stackup
 			(layer "F.SilkS"
 				(type "Top Silk Screen")
-				(color "Yellow")
+				(color "White")
 				(material "Direct Printing")
 			)
 			(layer "F.Paste"
@@ -58,7 +58,7 @@
 			)
 			(layer "F.Mask"
 				(type "Top Solder Mask")
-				(color "Black")
+				(color "#A0141CF0")
 				(thickness 0.02)
 				(material "Solder Resist")
 				(epsilon_r 3.3)
@@ -104,7 +104,7 @@
 			)
 			(layer "B.Mask"
 				(type "Bottom Solder Mask")
-				(color "Black")
+				(color "#A0141CF0")
 				(thickness 0.02)
 				(material "Solder Resist")
 				(epsilon_r 3.3)
@@ -115,7 +115,7 @@
 			)
 			(layer "B.SilkS"
 				(type "Bottom Silk Screen")
-				(color "Yellow")
+				(color "White")
 				(material "Direct Printing")
 			)
 			(copper_finish "Immersion gold")
