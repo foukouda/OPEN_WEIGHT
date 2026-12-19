@@ -66,7 +66,7 @@
 	TRACE TO TRACE		0.200 mm
 	MIN. HOLE (PTH)			0.200 mm
 	MIN. HOLE (NPTH)		1.200 mm
-	ANNULAR RING			0.150 mm
+	ANNULAR RING			0.125 mm
 	COPPER TO HOLE		0.200 mm
 	COPPER TO EDGE		0.200 mm
 	HOLE TO HOLE			0.250 mm
@@ -74,7 +74,7 @@
 11)	REFER TO IMPEDANCE TABLE FOR IMPEDANCE CONTROL REQUIREMENTS.
 
 12)	CONFIRM SPACE WIDTHS AND SPACINGS.</textvar>
-    <textvar name="GIT_HASH_PCB">a760d86</textvar>
+    <textvar name="GIT_HASH_PCB">ce12e87</textvar>
     <textvar name="GIT_HASH_SCH">ea7f156</textvar>
     <textvar name="GIT_URL">https://github.com/foukouda/OPEN_WEIGHT</textvar>
     <textvar name="PROJECT_NAME">OPEN_WEIGHT</textvar>
@@ -94,6 +94,14 @@ Added
 
 -   openEMS layout coupling (Simulation/openEMS)
 
+-   ESD protection and input filters on J1, J2 and J4, ferrite on +3.3V
+
+-   Boost snubber R19/C31 (4.7 ohm, 470 pF), fitted
+
+-   Heat, EMC and cable checks (Simulation/Thermal, Simulation/EMC, simulation.json)
+
+-   JLCPCB order files with LCSC part numbers (Manufacturing/JLCPCB)
+
 ___________________________________
 
 Changed
@@ -110,15 +118,33 @@ Changed
 
 -   Solder mask red (JLCPCB), silkscreen white
 
+-   Load-cell routing redrawn, SENSE+/- tracks 0.4 mm
+
+-   GND vias at layer changes and under TPS61086
+
+-   R3 100 -&gt; 680 ohm, SCLK limited to 3 MHz
+
+-   Board version V2.0 on the top silkscreen; V1.0 is the first board built
+
+-   Top silkscreen redrawn: board name, LED panel, block names
+
+-   AD7190 runs on its internal clock: Y2, C24, C25 left out of the JLCPCB files
+
 ___________________________________
 
 Fixed
 
 -   Connectors not linked to ADC in schematic
 
--   AD7190 solder-mask bridges</textvar>
-    <textvar name="RELEASE_DATE">11-Dec-2026</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-11</textvar>
+-   AD7190 solder-mask bridges
+
+-   Load-cell inputs swapped on the top silkscreen: J4 is CELL 1, J2 is CELL 2
+
+-   Missing 3D models of D5 to D10 (SOD-882 body, same size)
+
+-   L1 silkscreen dot moved to the SW side: it marks the start of the winding</textvar>
+    <textvar name="RELEASE_DATE">19-Dec-2026</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-19</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased</textvar>
     <textvar name="REVISION">+ (Unreleased)</textvar>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
@@ -1718,6 +1744,31 @@ Fixed
         </unit>
       </units>
     </comp>
+    <comp ref="C31">
+      <value>470pF</value>
+      <footprint>OPEN_WEIGHT:C_0402_1005Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Footprint">OPEN_WEIGHT:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Power_Supply"/>
+      <property name="Sheetfile" value="Power Supply - Analog Rails.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Project Architecture/Power_Supply/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/"/>
+      <tstamps>cf0c9ee6-86b7-5550-a726-42437c50be3c</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="D1">
       <value>LED</value>
       <footprint>OPEN_WEIGHT:LED_0603_1608Metric</footprint>
@@ -1888,7 +1939,7 @@ Fixed
       </units>
     </comp>
     <comp ref="R3">
-      <value>100Ω</value>
+      <value>680Ω</value>
       <footprint>OPEN_WEIGHT:R_0603_1608Metric</footprint>
       <description>Resistor</description>
       <fields>
@@ -2103,6 +2154,31 @@ Fixed
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/Project Architecture/Power_Supply/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/"/>
       <tstamps>4b1e22fa-7cc4-4966-ab75-7e4031be5eab</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R19">
+      <value>4.7Ω</value>
+      <footprint>OPEN_WEIGHT:R_0402_1005Metric</footprint>
+      <description>Resistor</description>
+      <fields>
+        <field name="Footprint">OPEN_WEIGHT:R_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Resistor</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="R" description="Resistor"/>
+      <property name="Sheetname" value="Power_Supply"/>
+      <property name="Sheetfile" value="Power Supply - Analog Rails.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/Project Architecture/Power_Supply/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/"/>
+      <tstamps>a97c2022-8757-5ec4-bda9-09d547d28bb3</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -2592,6 +2668,295 @@ Fixed
         </unit>
       </units>
     </comp>
+    <comp ref="C30">
+      <value>100pF</value>
+      <footprint>OPEN_WEIGHT:C_0402_1005Metric</footprint>
+      <description>Unpolarized capacitor</description>
+      <fields>
+        <field name="Footprint">OPEN_WEIGHT:C_0402_1005Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description">Unpolarized capacitor</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="C" description="Unpolarized capacitor"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="cap capacitor"/>
+      <property name="ki_fp_filters" value="C_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>0e765a80-577c-511b-9382-29f2a30f2341</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D5">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>9a899c10-0d5e-5f04-a0ef-6925bdb75c8e</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D6">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>69ed4a02-d268-5292-8834-7b4760f1c2d7</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D7">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>91be4db5-bcc9-5ce7-8b4c-97f077c575e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D8">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>9accf9bb-2f81-5a0d-bb89-fd84f4d167e9</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D9">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>2d816b16-14fd-5dc7-8f75-38a7bec2a4c2</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D10">
+      <value>TPD1E10B06</value>
+      <footprint>OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</datasheet>
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <fields>
+        <field name="MPN">TPD1E10B06DPYR</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD1E10B06" description="ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2"/>
+      <property name="MPN" value="TPD1E10B06DPYR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="diode TVS thyrector"/>
+      <property name="ki_fp_filters" value="TO-???* *_Diode_* *SingleDiode* D_*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>3aa20c56-2d0d-59e9-b76a-ab3c72cf7a61</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D11">
+      <value>TPD4E05U06</value>
+      <footprint>OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</datasheet>
+      <description>4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</description>
+      <fields>
+        <field name="MPN">TPD4E05U06DQAR</field>
+        <field name="Footprint">OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</field>
+        <field name="Description">4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD4E05U06" description="4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through"/>
+      <property name="MPN" value="TPD4E05U06DQAR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>23d31f64-ad9e-5932-b51a-52884ea5d173</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="D12">
+      <value>TPD4E05U06</value>
+      <footprint>OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm</footprint>
+      <datasheet>https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</datasheet>
+      <description>4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</description>
+      <fields>
+        <field name="MPN">TPD4E05U06DQAR</field>
+        <field name="Footprint">OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</field>
+        <field name="Description">4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="TPD4E05U06" description="4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through"/>
+      <property name="MPN" value="TPD4E05U06DQAR"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>a7ed7cd4-1483-5a0f-a477-20f00e933ece</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="5"/>
+            <pin num="1"/>
+            <pin num="2"/>
+            <pin num="4"/>
+            <pin num="3"/>
+            <pin num="8"/>
+            <pin num="6"/>
+            <pin num="10"/>
+            <pin num="9"/>
+            <pin num="7"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="FB1">
+      <value>600Ω@100MHz</value>
+      <footprint>OPEN_WEIGHT:L_0603_1608Metric</footprint>
+      <datasheet>https://www.lcsc.com/product-detail/C85833.html</datasheet>
+      <description>Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603</description>
+      <fields>
+        <field name="MPN">BLM18KG601SN1D</field>
+        <field name="Footprint">OPEN_WEIGHT:L_0603_1608Metric</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C85833.html</field>
+        <field name="Description">Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603</field>
+      </fields>
+      <libsource lib="OPEN_WEIGHT" part="FerriteBead" description="Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603"/>
+      <property name="MPN" value="BLM18KG601SN1D"/>
+      <property name="Sheetname" value="Connectors"/>
+      <property name="Sheetfile" value="Connectors.kicad_sch"/>
+      <property name="ki_keywords" value="L ferrite bead inductor filter"/>
+      <property name="ki_fp_filters" value="Inductor_* L_* *Ferrite*"/>
+      <sheetpath names="/Project Architecture/Connectors/" tstamps="/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/"/>
+      <tstamps>410361e8-f625-5afe-ab1d-6736d9b1193d</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
     <comp ref="H5">
       <value>WE-SHC_THT-FRAME</value>
       <footprint>OPEN_WEIGHT:WE-SHC_THT-FRAME_36503205</footprint>
@@ -2939,6 +3304,26 @@ Fixed
         <pin num="7" name="Pin_7" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="OPEN_WEIGHT" part="FerriteBead">
+      <description>Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603</description>
+      <docs>https://www.lcsc.com/product-detail/C85833.html</docs>
+      <footprints>
+        <fp>Inductor_*</fp>
+        <fp>L_*</fp>
+        <fp>*Ferrite*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+        <field name="Footprint">OPEN_WEIGHT:L_0603_1608Metric</field>
+        <field name="Datasheet">https://www.lcsc.com/product-detail/C85833.html</field>
+        <field name="Description">Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="OPEN_WEIGHT" part="Fiducial">
       <description>Fiducial Marker</description>
       <footprints>
@@ -3099,6 +3484,50 @@ Fixed
         <pin num="2" name="-" type="passive"/>
       </pins>
     </libpart>
+    <libpart lib="OPEN_WEIGHT" part="TPD1E10B06">
+      <description>ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</docs>
+      <footprints>
+        <fp>TO-???*</fp>
+        <fp>*_Diode_*</fp>
+        <fp>*SingleDiode*</fp>
+        <fp>D_*</fp>
+      </footprints>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TPD1E10B06</field>
+        <field name="Footprint">OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf</field>
+        <field name="Description">ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A1" type="passive"/>
+        <pin num="2" name="A2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="OPEN_WEIGHT" part="TPD4E05U06">
+      <description>4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</description>
+      <docs>https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</docs>
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">TPD4E05U06</field>
+        <field name="Footprint">OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm</field>
+        <field name="Datasheet">https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf</field>
+        <field name="Description">4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IO1" type="passive"/>
+        <pin num="2" name="IO2" type="passive"/>
+        <pin num="3" name="GND" type="passive"/>
+        <pin num="4" name="IO4" type="passive"/>
+        <pin num="5" name="IO5" type="passive"/>
+        <pin num="6" name="NC6" type="passive"/>
+        <pin num="7" name="NC7" type="passive"/>
+        <pin num="8" name="GND" type="passive"/>
+        <pin num="9" name="NC9" type="passive"/>
+        <pin num="10" name="NC10" type="passive"/>
+      </pins>
+    </libpart>
     <libpart lib="OPEN_WEIGHT" part="TPS61086DRCR">
       <description>Switching Voltage Regulators 18.5V PFM/PWM Step- Up DC-DC Converter</description>
       <docs>https://www.ti.com/lit/gpn/TPS61086</docs>
@@ -3199,9 +3628,9 @@ Fixed
       <node ref="C2" pin="1" pintype="passive"/>
       <node ref="C21" pin="1" pintype="passive"/>
       <node ref="C22" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
       <node ref="IC2" pin="3" pinfunction="EN_3" pintype="passive"/>
       <node ref="IC2" pin="8" pinfunction="IN_8" pintype="passive"/>
-      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
       <node ref="L1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R3" pin="2" pintype="passive"/>
       <node ref="R8" pin="1" pintype="passive"/>
@@ -3236,52 +3665,61 @@ Fixed
       <node ref="U2" pin="2" pinfunction="IN_2" pintype="passive"/>
       <node ref="U2" pin="3" pinfunction="EN/UV_3" pintype="input"/>
     </net>
-    <net code="4" name="/Project Architecture/Power_Supply/COMP" class="Default">
+    <net code="4" name="/Project Architecture/Connectors/+3.3V_IN" class="Default">
+      <node ref="D10" pin="1" pinfunction="A1_1" pintype="passive"/>
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="Pin_1_1" pintype="passive"/>
+    </net>
+    <net code="5" name="/Project Architecture/Power_Supply/COMP" class="Default">
       <node ref="IC2" pin="1" pinfunction="COMP_1" pintype="passive"/>
       <node ref="R18" pin="2" pintype="passive"/>
       <node ref="TP16" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="5" name="/Project Architecture/Power_Supply/FB" class="Default">
+    <net code="6" name="/Project Architecture/Power_Supply/FB" class="Default">
       <node ref="IC2" pin="2" pinfunction="FB_2" pintype="passive"/>
       <node ref="R15" pin="2" pintype="passive"/>
       <node ref="R17" pin="1" pintype="passive"/>
       <node ref="TP14" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="6" name="/Project Architecture/Power_Supply/PG" class="Default">
+    <net code="7" name="/Project Architecture/Power_Supply/PG" class="Default">
       <node ref="R14" pin="2" pintype="passive"/>
       <node ref="TP17" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U2" pin="4" pinfunction="PG_4" pintype="open_collector"/>
     </net>
-    <net code="7" name="/Project Architecture/Power_Supply/PGFB" class="Default">
+    <net code="8" name="/Project Architecture/Power_Supply/PGFB" class="Default">
       <node ref="R12" pin="1" pintype="passive"/>
       <node ref="R13" pin="2" pintype="passive"/>
       <node ref="TP13" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U2" pin="6" pinfunction="PGFB_6" pintype="input"/>
     </net>
-    <net code="8" name="/Project Architecture/Power_Supply/SET" class="Default">
+    <net code="9" name="/Project Architecture/Power_Supply/SET" class="Default">
       <node ref="C14" pin="1" pinfunction="+_1" pintype="passive"/>
       <node ref="R9" pin="2" pintype="passive"/>
       <node ref="TP12" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U2" pin="7" pinfunction="SET_7" pintype="passive"/>
     </net>
-    <net code="9" name="/Project Architecture/Power_Supply/SS" class="Default">
+    <net code="10" name="/Project Architecture/Power_Supply/SS" class="Default">
       <node ref="C18" pin="1" pintype="passive"/>
       <node ref="IC2" pin="10" pinfunction="SS_10" pintype="passive"/>
       <node ref="TP15" pin="1" pinfunction="1_1" pintype="passive"/>
     </net>
-    <net code="10" name="CS" class="Default">
+    <net code="11" name="CS" class="Default">
+      <node ref="D5" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J1" pin="2" pinfunction="Pin_2_2" pintype="passive"/>
       <node ref="R6" pin="1" pintype="passive"/>
     </net>
-    <net code="11" name="DIN" class="Default">
+    <net code="12" name="DIN" class="Default">
+      <node ref="D6" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J1" pin="3" pinfunction="Pin_3_3" pintype="passive"/>
       <node ref="RN1" pin="5" pinfunction="R4.2_5" pintype="passive"/>
     </net>
-    <net code="12" name="DOUT" class="Default">
+    <net code="13" name="DOUT" class="Default">
+      <node ref="C30" pin="1" pintype="passive"/>
+      <node ref="D7" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J1" pin="4" pinfunction="Pin_4_4" pintype="passive"/>
       <node ref="RN1" pin="6" pinfunction="R3.2_6" pintype="passive"/>
     </net>
-    <net code="13" name="GND" class="Default">
+    <net code="14" name="GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="1" pintype="passive"/>
       <node ref="C11" pin="2" pintype="passive"/>
@@ -3304,13 +3742,25 @@ Fixed
       <node ref="C27" pin="1" pintype="passive"/>
       <node ref="C29" pin="2" pintype="passive"/>
       <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="C30" pin="2" pintype="passive"/>
+      <node ref="C31" pin="2" pintype="passive"/>
       <node ref="C4" pin="1" pintype="passive"/>
       <node ref="C7" pin="1" pintype="passive"/>
       <node ref="C8" pin="2" pintype="passive"/>
       <node ref="C9" pin="2" pintype="passive"/>
       <node ref="D1" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D10" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D11" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D11" pin="8" pinfunction="GND_8" pintype="passive"/>
+      <node ref="D12" pin="3" pinfunction="GND_3" pintype="passive"/>
+      <node ref="D12" pin="8" pinfunction="GND_8" pintype="passive"/>
       <node ref="D2" pin="1" pinfunction="K_1" pintype="passive"/>
       <node ref="D4" pin="1" pinfunction="K_1" pintype="passive"/>
+      <node ref="D5" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D6" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D7" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D8" pin="2" pinfunction="A2_2" pintype="passive"/>
+      <node ref="D9" pin="2" pinfunction="A2_2" pintype="passive"/>
       <node ref="H1" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H2" pin="1" pinfunction="1_1" pintype="input"/>
       <node ref="H3" pin="1" pinfunction="1_1" pintype="input"/>
@@ -3356,151 +3806,174 @@ Fixed
       <node ref="U2" pin="8" pinfunction="GND_8" pintype="power_in"/>
       <node ref="Y2" pin="2" pintype="power_in"/>
     </net>
-    <net code="14" name="IN-OUT+" class="Default">
+    <net code="15" name="IN-OUT+" class="Default">
+      <node ref="D12" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="D12" pin="9" pinfunction="NC9_9" pintype="passive"/>
       <node ref="J4" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R4" pin="1" pintype="passive"/>
     </net>
-    <net code="15" name="IN-OUT+2" class="Default">
+    <net code="16" name="IN-OUT+2" class="Default">
+      <node ref="D11" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="D11" pin="10" pinfunction="NC10_10" pintype="passive"/>
       <node ref="J2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
     </net>
-    <net code="16" name="IN-OUT-" class="Default">
+    <net code="17" name="IN-OUT-" class="Default">
+      <node ref="D12" pin="1" pinfunction="IO1_1" pintype="passive"/>
+      <node ref="D12" pin="10" pinfunction="NC10_10" pintype="passive"/>
       <node ref="J4" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R5" pin="1" pintype="passive"/>
     </net>
-    <net code="17" name="IN-OUT-2" class="Default">
+    <net code="18" name="IN-OUT-2" class="Default">
+      <node ref="D11" pin="2" pinfunction="IO2_2" pintype="passive"/>
+      <node ref="D11" pin="9" pinfunction="NC9_9" pintype="passive"/>
       <node ref="J2" pin="2" pinfunction="2_2" pintype="passive"/>
       <node ref="R1" pin="1" pintype="passive"/>
     </net>
-    <net code="18" name="MCLK1" class="Default">
+    <net code="19" name="MCLK1" class="Default">
       <node ref="C25" pin="1" pintype="passive"/>
       <node ref="TP2" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="1" pinfunction="MCLK1_1" pintype="input"/>
       <node ref="Y2" pin="1" pintype="input"/>
     </net>
-    <net code="19" name="MCLK2" class="Default">
+    <net code="20" name="MCLK2" class="Default">
       <node ref="C24" pin="1" pintype="passive"/>
       <node ref="TP1" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="2" pinfunction="MCLK2_2" pintype="input"/>
       <node ref="Y2" pin="3" pintype="output"/>
     </net>
-    <net code="20" name="Net-(C17-Pad1)" class="Default">
+    <net code="21" name="Net-(C17-Pad1)" class="Default">
       <node ref="C17" pin="1" pintype="passive"/>
       <node ref="R18" pin="1" pintype="passive"/>
     </net>
-    <net code="21" name="Net-(D1-A)" class="Default">
+    <net code="22" name="Net-(C31-Pad1)" class="Default">
+      <node ref="C31" pin="1" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+    </net>
+    <net code="23" name="Net-(D1-A)" class="Default">
       <node ref="D1" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
     </net>
-    <net code="22" name="Net-(D2-A)" class="Default">
+    <net code="24" name="Net-(D2-A)" class="Default">
       <node ref="D2" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R11" pin="2" pintype="passive"/>
     </net>
-    <net code="23" name="Net-(D3-A)" class="Default">
+    <net code="25" name="Net-(D3-A)" class="Default">
       <node ref="D3" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="IC2" pin="6" pinfunction="SW_1_6" pintype="passive"/>
       <node ref="IC2" pin="7" pinfunction="SW_2_7" pintype="passive"/>
       <node ref="L1" pin="2" pinfunction="2_2" pintype="passive"/>
+      <node ref="R19" pin="1" pintype="passive"/>
     </net>
-    <net code="24" name="Net-(D4-A)" class="Default">
+    <net code="26" name="Net-(D4-A)" class="Default">
       <node ref="D4" pin="2" pinfunction="A_2" pintype="passive"/>
       <node ref="R16" pin="1" pintype="passive"/>
     </net>
-    <net code="25" name="Net-(Q1-G)" class="Default">
+    <net code="27" name="Net-(Q1-G)" class="Default">
       <node ref="Q1" pin="1" pinfunction="G_1" pintype="input"/>
       <node ref="R10" pin="2" pintype="passive"/>
     </net>
-    <net code="26" name="Net-(RN1-R1.1)" class="Default">
+    <net code="28" name="Net-(RN1-R1.1)" class="Default">
       <node ref="RN1" pin="1" pinfunction="R1.1_1" pintype="passive"/>
       <node ref="U1" pin="3" pinfunction="SCLK_3" pintype="input"/>
     </net>
-    <net code="27" name="Net-(RN1-R2.1)" class="Default">
+    <net code="29" name="Net-(RN1-R2.1)" class="Default">
       <node ref="RN1" pin="2" pinfunction="R2.1_2" pintype="passive"/>
       <node ref="U1" pin="22" pinfunction="~{SYNC}_22" pintype="input"/>
     </net>
-    <net code="28" name="Net-(RN1-R3.1)" class="Default">
+    <net code="30" name="Net-(RN1-R3.1)" class="Default">
       <node ref="RN1" pin="3" pinfunction="R3.1_3" pintype="passive"/>
       <node ref="U1" pin="23" pinfunction="DOUT/~{RDY}_23" pintype="bidirectional"/>
     </net>
-    <net code="29" name="Net-(RN1-R4.1)" class="Default">
+    <net code="31" name="Net-(RN1-R4.1)" class="Default">
       <node ref="RN1" pin="4" pinfunction="R4.1_4" pintype="passive"/>
       <node ref="U1" pin="24" pinfunction="DIN_24" pintype="input"/>
     </net>
-    <net code="30" name="Net-(U1-P2)" class="Default">
+    <net code="32" name="Net-(U1-P2)" class="Default">
       <node ref="R11" pin="1" pintype="passive"/>
       <node ref="U1" pin="6" pinfunction="P2_6" pintype="output"/>
     </net>
-    <net code="31" name="Net-(U1-~{CS})" class="Default">
+    <net code="33" name="Net-(U1-~{CS})" class="Default">
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R8" pin="2" pintype="passive"/>
       <node ref="U1" pin="4" pinfunction="~{CS}_4" pintype="input"/>
     </net>
-    <net code="32" name="OUT+" class="Default">
+    <net code="34" name="OUT+" class="Default">
       <node ref="C27" pin="2" pintype="passive"/>
       <node ref="C28" pin="1" pintype="passive"/>
       <node ref="R4" pin="2" pintype="passive"/>
       <node ref="TP7" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="12" pinfunction="AIN2_12" pintype="input"/>
     </net>
-    <net code="33" name="OUT+2" class="Default">
+    <net code="35" name="OUT+2" class="Default">
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C6" pin="1" pintype="passive"/>
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U1" pin="13" pinfunction="AIN3_13" pintype="input"/>
     </net>
-    <net code="34" name="OUT-" class="Default">
+    <net code="36" name="OUT-" class="Default">
       <node ref="C28" pin="2" pintype="passive"/>
       <node ref="C29" pin="1" pintype="passive"/>
       <node ref="R5" pin="2" pintype="passive"/>
       <node ref="TP6" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="11" pinfunction="AIN1_11" pintype="input"/>
     </net>
-    <net code="35" name="OUT-2" class="Default">
+    <net code="37" name="OUT-2" class="Default">
       <node ref="C6" pin="2" pintype="passive"/>
       <node ref="C8" pin="1" pintype="passive"/>
       <node ref="R2" pin="2" pintype="passive"/>
       <node ref="U1" pin="14" pinfunction="AIN4_14" pintype="input"/>
     </net>
-    <net code="36" name="P3" class="Default">
+    <net code="38" name="P3" class="Default">
       <node ref="R10" pin="1" pintype="passive"/>
       <node ref="TP18" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="5" pinfunction="P3_5" pintype="output"/>
     </net>
-    <net code="37" name="SCLK" class="Default">
+    <net code="39" name="SCLK" class="Default">
+      <node ref="D9" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J1" pin="6" pinfunction="Pin_6_6" pintype="passive"/>
       <node ref="RN1" pin="8" pinfunction="R1.2_8" pintype="passive"/>
     </net>
-    <net code="38" name="SENSE+" class="Default">
+    <net code="40" name="SENSE+" class="Default">
       <node ref="C11" pin="1" pintype="passive"/>
       <node ref="C23" pin="1" pintype="passive"/>
       <node ref="C5" pin="1" pintype="passive"/>
       <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="D11" pin="4" pinfunction="IO4_4" pintype="passive"/>
+      <node ref="D11" pin="7" pinfunction="NC7_7" pintype="passive"/>
+      <node ref="D12" pin="5" pinfunction="IO5_5" pintype="passive"/>
+      <node ref="D12" pin="6" pinfunction="NC6_6" pintype="passive"/>
       <node ref="J2" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="J4" pin="3" pinfunction="3_3" pintype="passive"/>
       <node ref="Q1" pin="3" pinfunction="D_3" pintype="passive"/>
       <node ref="TP9" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="15" pinfunction="REFIN1(+)_15" pintype="input"/>
     </net>
-    <net code="39" name="SENSE-" class="Default">
+    <net code="41" name="SENSE-" class="Default">
       <node ref="C5" pin="2" pintype="passive"/>
       <node ref="C9" pin="1" pintype="passive"/>
+      <node ref="D11" pin="5" pinfunction="IO5_5" pintype="passive"/>
+      <node ref="D11" pin="6" pinfunction="NC6_6" pintype="passive"/>
+      <node ref="D12" pin="4" pinfunction="IO4_4" pintype="passive"/>
+      <node ref="D12" pin="7" pinfunction="NC7_7" pintype="passive"/>
       <node ref="J2" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="J4" pin="4" pinfunction="4_4" pintype="passive"/>
       <node ref="TP8" pin="1" pinfunction="1_1" pintype="passive"/>
       <node ref="U1" pin="16" pinfunction="REFIN1(-)_16" pintype="input"/>
       <node ref="U1" pin="17" pinfunction="BPDSW_17" pintype="bidirectional"/>
     </net>
-    <net code="40" name="SYNC" class="Default">
+    <net code="42" name="SYNC" class="Default">
+      <node ref="D8" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J1" pin="5" pinfunction="Pin_5_5" pintype="passive"/>
       <node ref="RN1" pin="7" pinfunction="R2.2_7" pintype="passive"/>
     </net>
-    <net code="41" name="unconnected-(U1-AINCOM-Pad10)" class="Default">
+    <net code="43" name="unconnected-(U1-AINCOM-Pad10)" class="Default">
       <node ref="U1" pin="10" pinfunction="AINCOM_10" pintype="input+no_connect"/>
     </net>
-    <net code="42" name="unconnected-(U1-P0/REFIN2(-)-Pad8)" class="Default">
+    <net code="44" name="unconnected-(U1-P0/REFIN2(-)-Pad8)" class="Default">
       <node ref="U1" pin="8" pinfunction="P0/REFIN2(-)_8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="43" name="unconnected-(U1-P1/REFIN2(+)-Pad7)" class="Default">
+    <net code="45" name="unconnected-(U1-P1/REFIN2(+)-Pad7)" class="Default">
       <node ref="U1" pin="7" pinfunction="P1/REFIN2(+)_7" pintype="bidirectional+no_connect"/>
     </net>
   </nets>

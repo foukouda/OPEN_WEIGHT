@@ -1,7 +1,7 @@
 (export
 	(version "E")
 	(design
-		(source "/tmp/tmp-kibot-net_sch_print-siphs5e3/OPEN_WEIGHT.kicad_sch")
+		(source "/tmp/tmp-kibot-net_sch_print-e59vz008/OPEN_WEIGHT.kicad_sch")
 		(date "Date")
 		(tool "Eeschema 10.0.5-unknown-202607221313~667fa36054~ubuntu25.10.1")
 		(textvar
@@ -13,9 +13,9 @@
 		(textvar
 			(name "DESIGNER") "SIEBERT DIMITRY")
 		(textvar
-			(name "FABRICATION_NOTES") "FABRICATION NOTES (UNLESS OTHERWISE SPECIFIED)\n\n1)	FABRICATE PER IPC-6012A CLASS 2.\n\n2)	OUTLINE DEFINED IN SEPARATE GERBER FILE WITH\n	\"Edge_Cuts.GBR\" SUFFIX.\n\n	DIMENSIONS OF CIRCUMSIZED RECTANGLE SHOWN ON THIS\n	DRAWING FOR REFERENCE ONLY.\n\n3)	SEE SEPARATE DRILL FILES WITH \".DRL\" SUFFIX \n	FOR HOLE LOCATIONS.\n\n	SELECTED HOLE LOCATIONS SHOWN ON THIS DRAWING \n	FOR REFERENCE ONLY.\n\n4)	SURFACE FINISH: IMMERSION GOLD\n\n5)	SOLDERMASK ON BOTH SIDES OF THE BOARD SHALL \n	BE LPI, COLOR RED.\n\n6)	SILK SCREEN LEGEND TO BE APPLIED PER LAYER \n	STACKUP USING WHITE NON-CONDUCTIVE EPOXY INK.\n\n7)	ALL VIAS ARE TENTED ON BOTH SIDES UNLESS \n	SOLDERMASK OPENED IN GERBER.\n\n8)	VENDOR SHOULD FOLLOW ROHS COMPLIANT PROCESS \n	AND Pb FREE FOR MANUFACTURING\n\n9)	PCB MATERIAL REQUIREMENTS:\n\n	A.	FLAMMABILITY RATING MUST MEET OR EXCEED \n		UL94V-0 REQUIREMENTS.\n	B.	Tg 170 C OR EQUIVALENT.\n	C.	EQUIVALENT MATERIAL SHALL BE RoHS COMPLIANT, \n		HALOGEN FREE AND APPROVED BY OPEN THRUST LAB.\n\n10)	DESIGN GEOMETRY MINIMUM FEATURE SIZES:\n\n	BOARD SIZE				54.000 × 48.000 mm\n	BOARD THICKNESS		1.660 mm\n	TRACE WIDTH			0.200 mm\n	TRACE TO TRACE		0.200 mm\n	MIN. HOLE (PTH)			0.200 mm\n	MIN. HOLE (NPTH)		1.200 mm\n	ANNULAR RING			0.150 mm\n	COPPER TO HOLE		0.200 mm\n	COPPER TO EDGE		0.200 mm\n	HOLE TO HOLE			0.250 mm\n\n11)	REFER TO IMPEDANCE TABLE FOR IMPEDANCE CONTROL REQUIREMENTS.\n\n12)	CONFIRM SPACE WIDTHS AND SPACINGS.")
+			(name "FABRICATION_NOTES") "FABRICATION NOTES (UNLESS OTHERWISE SPECIFIED)\n\n1)	FABRICATE PER IPC-6012A CLASS 2.\n\n2)	OUTLINE DEFINED IN SEPARATE GERBER FILE WITH\n	\"Edge_Cuts.GBR\" SUFFIX.\n\n	DIMENSIONS OF CIRCUMSIZED RECTANGLE SHOWN ON THIS\n	DRAWING FOR REFERENCE ONLY.\n\n3)	SEE SEPARATE DRILL FILES WITH \".DRL\" SUFFIX \n	FOR HOLE LOCATIONS.\n\n	SELECTED HOLE LOCATIONS SHOWN ON THIS DRAWING \n	FOR REFERENCE ONLY.\n\n4)	SURFACE FINISH: IMMERSION GOLD\n\n5)	SOLDERMASK ON BOTH SIDES OF THE BOARD SHALL \n	BE LPI, COLOR RED.\n\n6)	SILK SCREEN LEGEND TO BE APPLIED PER LAYER \n	STACKUP USING WHITE NON-CONDUCTIVE EPOXY INK.\n\n7)	ALL VIAS ARE TENTED ON BOTH SIDES UNLESS \n	SOLDERMASK OPENED IN GERBER.\n\n8)	VENDOR SHOULD FOLLOW ROHS COMPLIANT PROCESS \n	AND Pb FREE FOR MANUFACTURING\n\n9)	PCB MATERIAL REQUIREMENTS:\n\n	A.	FLAMMABILITY RATING MUST MEET OR EXCEED \n		UL94V-0 REQUIREMENTS.\n	B.	Tg 170 C OR EQUIVALENT.\n	C.	EQUIVALENT MATERIAL SHALL BE RoHS COMPLIANT, \n		HALOGEN FREE AND APPROVED BY OPEN THRUST LAB.\n\n10)	DESIGN GEOMETRY MINIMUM FEATURE SIZES:\n\n	BOARD SIZE				54.000 × 48.000 mm\n	BOARD THICKNESS		1.660 mm\n	TRACE WIDTH			0.200 mm\n	TRACE TO TRACE		0.200 mm\n	MIN. HOLE (PTH)			0.200 mm\n	MIN. HOLE (NPTH)		1.200 mm\n	ANNULAR RING			0.125 mm\n	COPPER TO HOLE		0.200 mm\n	COPPER TO EDGE		0.200 mm\n	HOLE TO HOLE			0.250 mm\n\n11)	REFER TO IMPEDANCE TABLE FOR IMPEDANCE CONTROL REQUIREMENTS.\n\n12)	CONFIRM SPACE WIDTHS AND SPACINGS.")
 		(textvar
-			(name "GIT_HASH_PCB") "a760d86")
+			(name "GIT_HASH_PCB") "ce12e87")
 		(textvar
 			(name "GIT_HASH_SCH") "ea7f156")
 		(textvar
@@ -23,11 +23,11 @@
 		(textvar
 			(name "PROJECT_NAME") "OPEN_WEIGHT")
 		(textvar
-			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   AD7190 front-end, 2 load-cell inputs\n\n-   +3.3V -> TPS61086 6 V -> LT3042 +5VA\n\n-   Self-contained libs and 3D models (lib/)\n\n-   JLCPCB 4-layer rules and stackup\n\n-   LTspice simulations (Simulation/LTspice)\n\n-   openEMS layout coupling (Simulation/openEMS)\n\n___________________________________\n\nChanged\n\n-   Renamed to OPEN_WEIGHT, KiCad 10\n\n-   Schematic restyled like OPEN_PHASE: A3 sheets, note panels, logo in title block\n\n-   Boost and LDO sheets merged into Power Supply - Analog Rails (page 5)\n\n-   Bottom silkscreen: test point tags, J1 pinout, load-cell wiring panel\n\n-   3D animation re-rendered with kicad-cli, OPEN_PHASE style\n\n-   Solder mask red (JLCPCB), silkscreen white\n\n___________________________________\n\nFixed\n\n-   Connectors not linked to ADC in schematic\n\n-   AD7190 solder-mask bridges")
+			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   AD7190 front-end, 2 load-cell inputs\n\n-   +3.3V -> TPS61086 6 V -> LT3042 +5VA\n\n-   Self-contained libs and 3D models (lib/)\n\n-   JLCPCB 4-layer rules and stackup\n\n-   LTspice simulations (Simulation/LTspice)\n\n-   openEMS layout coupling (Simulation/openEMS)\n\n-   ESD protection and input filters on J1, J2 and J4, ferrite on +3.3V\n\n-   Boost snubber R19/C31 (4.7 ohm, 470 pF), fitted\n\n-   Heat, EMC and cable checks (Simulation/Thermal, Simulation/EMC, simulation.json)\n\n-   JLCPCB order files with LCSC part numbers (Manufacturing/JLCPCB)\n\n___________________________________\n\nChanged\n\n-   Renamed to OPEN_WEIGHT, KiCad 10\n\n-   Schematic restyled like OPEN_PHASE: A3 sheets, note panels, logo in title block\n\n-   Boost and LDO sheets merged into Power Supply - Analog Rails (page 5)\n\n-   Bottom silkscreen: test point tags, J1 pinout, load-cell wiring panel\n\n-   3D animation re-rendered with kicad-cli, OPEN_PHASE style\n\n-   Solder mask red (JLCPCB), silkscreen white\n\n-   Load-cell routing redrawn, SENSE+/- tracks 0.4 mm\n\n-   GND vias at layer changes and under TPS61086\n\n-   R3 100 -> 680 ohm, SCLK limited to 3 MHz\n\n-   Board version V2.0 on the top silkscreen; V1.0 is the first board built\n\n-   Top silkscreen redrawn: board name, LED panel, block names\n\n-   AD7190 runs on its internal clock: Y2, C24, C25 left out of the JLCPCB files\n\n___________________________________\n\nFixed\n\n-   Connectors not linked to ADC in schematic\n\n-   AD7190 solder-mask bridges\n\n-   Load-cell inputs swapped on the top silkscreen: J4 is CELL 1, J2 is CELL 2\n\n-   Missing 3D models of D5 to D10 (SOD-882 body, same size)\n\n-   L1 silkscreen dot moved to the SW side: it marks the start of the winding")
 		(textvar
-			(name "RELEASE_DATE") "11-Dec-2026")
+			(name "RELEASE_DATE") "19-Dec-2026")
 		(textvar
-			(name "RELEASE_DATE_NUM") "2026-12-11")
+			(name "RELEASE_DATE_NUM") "2026-12-19")
 		(textvar
 			(name "RELEASE_TITLE_UNRELEASED") "Version Unreleased")
 		(textvar
@@ -3267,6 +3267,66 @@
 			)
 		)
 		(comp
+			(ref "C31")
+			(value "470pF")
+			(footprint "OPEN_WEIGHT:C_0402_1005Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "SMD_2terminal_chip_molded")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power_Supply")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Power Supply - Analog Rails.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Power_Supply/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/")
+			)
+			(tstamps "cf0c9ee6-86b7-5550-a726-42437c50be3c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "D1")
 			(value "LED")
 			(footprint "OPEN_WEIGHT:LED_0603_1608Metric")
@@ -3659,7 +3719,7 @@
 		)
 		(comp
 			(ref "R3")
-			(value "100Ω")
+			(value "680Ω")
 			(footprint "OPEN_WEIGHT:R_0603_1608Metric")
 			(description "Resistor")
 			(fields
@@ -4129,6 +4189,66 @@
 				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/")
 			)
 			(tstamps "4b1e22fa-7cc4-4966-ab75-7e4031be5eab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "4.7Ω")
+			(footprint "OPEN_WEIGHT:R_0402_1005Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:R_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "SMD_2terminal_chip_molded")
+			)
+			(property
+				(name "Sheetname")
+				(value "Power_Supply")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Power Supply - Analog Rails.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Power_Supply/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f/")
+			)
+			(tstamps "a97c2022-8757-5ec4-bda9-09d547d28bb3")
 			(units
 				(unit
 					(name "A")
@@ -4792,6 +4912,644 @@
 					(pins
 						(pin
 							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C30")
+			(value "100pF")
+			(footprint "OPEN_WEIGHT:C_0402_1005Metric")
+			(description "Unpolarized capacitor")
+			(fields
+				(field
+					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:C_0402_1005Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "SMD_2terminal_chip_molded")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "0e765a80-577c-511b-9382-29f2a30f2341")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "9a899c10-0d5e-5f04-a0ef-6925bdb75c8e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D6")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "69ed4a02-d268-5292-8834-7b4760f1c2d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D7")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "91be4db5-bcc9-5ce7-8b4c-97f077c575e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D8")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "9accf9bb-2f81-5a0d-bb89-fd84f4d167e9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D9")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "2d816b16-14fd-5dc7-8f75-38a7bec2a4c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D10")
+			(value "TPD1E10B06")
+			(footprint "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(fields
+				(field
+					(name "MPN") "TPD1E10B06DPYR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD1E10B06")
+				(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(property
+				(name "MPN")
+				(value "TPD1E10B06DPYR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode TVS thyrector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "3aa20c56-2d0d-59e9-b76a-ab3c72cf7a61")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D11")
+			(value "TPD4E05U06")
+			(footprint "OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+			(description "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			(fields
+				(field
+					(name "MPN") "TPD4E05U06DQAR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+				(field
+					(name "Description") "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD4E05U06")
+				(description "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			)
+			(property
+				(name "MPN")
+				(value "TPD4E05U06DQAR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "23d31f64-ad9e-5932-b51a-52884ea5d173")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D12")
+			(value "TPD4E05U06")
+			(footprint "OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm")
+			(datasheet "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+			(description "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			(fields
+				(field
+					(name "MPN") "TPD4E05U06DQAR")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+				(field
+					(name "Description") "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "TPD4E05U06")
+				(description "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			)
+			(property
+				(name "MPN")
+				(value "TPD4E05U06DQAR")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "a7ed7cd4-1483-5a0f-a477-20f00e933ece")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "7")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "FB1")
+			(value "600Ω@100MHz")
+			(footprint "OPEN_WEIGHT:L_0603_1608Metric")
+			(datasheet "https://www.lcsc.com/product-detail/C85833.html")
+			(description "Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603")
+			(fields
+				(field
+					(name "MPN") "BLM18KG601SN1D")
+				(field
+					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C85833.html")
+				(field
+					(name "Description") "Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603")
+			)
+			(libsource
+				(lib "OPEN_WEIGHT")
+				(part "FerriteBead")
+				(description "Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603")
+			)
+			(property
+				(name "MPN")
+				(value "BLM18KG601SN1D")
+			)
+			(property
+				(name "KiLib_Generator")
+				(value "SMD_2terminal_chip_molded")
+			)
+			(property
+				(name "Sheetname")
+				(value "Connectors")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Connectors.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "L ferrite bead inductor filter")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Inductor_* L_* *Ferrite*")
+			)
+			(sheetpath
+				(names "/Project Architecture/Connectors/")
+				(tstamps "/c5103ceb-5325-4a84-a025-9638a412984e/ddd4b387-4aa4-48c3-b079-ffb0beb645d3/")
+			)
+			(tstamps "410361e8-f625-5afe-ab1d-6736d9b1193d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -5674,6 +6432,41 @@
 		)
 		(libpart
 			(lib "OPEN_WEIGHT")
+			(part "FerriteBead")
+			(description "Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603")
+			(docs "https://www.lcsc.com/product-detail/C85833.html")
+			(footprints
+				(fp "Inductor_*")
+				(fp "L_*")
+				(fp "*Ferrite*")
+			)
+			(fields
+				(field
+					(name "Reference") "FB")
+				(field
+					(name "Value") "FerriteBead")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:L_0603_1608Metric")
+				(field
+					(name "Datasheet") "https://www.lcsc.com/product-detail/C85833.html")
+				(field
+					(name "Description") "Ferrite bead 600 ohm at 100 MHz, 1.3 A, 0.15 ohm, 0603")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "OPEN_WEIGHT")
 			(part "Fiducial")
 			(description "Fiducial Marker")
 			(footprints
@@ -6020,6 +6813,112 @@
 		)
 		(libpart
 			(lib "OPEN_WEIGHT")
+			(part "TPD1E10B06")
+			(description "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			(docs "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD1E10B06")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:Texas_DPY0002A_0.6x1mm_P0.65mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd1e10b06.pdf")
+				(field
+					(name "Description") "ESD protection diode, bidirectional, 5.5V, 12pF, 30kV contact, X1SON-2")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "OPEN_WEIGHT")
+			(part "TPD4E05U06")
+			(description "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			(docs "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "TPD4E05U06")
+				(field
+					(name "Footprint") "OPEN_WEIGHT:USON-10_2.5x1.0mm_P0.5mm")
+				(field
+					(name "Datasheet") "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf")
+				(field
+					(name "Description") "4-channel ESD protection, 5.5V, 0.5pF, 10nA max, 12kV contact, USON-10, flow-through")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "IO1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "IO2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "IO4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "IO5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "NC6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "NC7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "NC9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "NC10")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "OPEN_WEIGHT")
 			(part "TPS61086DRCR")
 			(description "Switching Voltage Regulators 18.5V PFM/PWM Step- Up DC-DC Converter")
 			(docs "https://www.ti.com/lit/gpn/TPS61086")
@@ -6304,6 +7203,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "FB1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "IC2")
 				(pin "3")
 				(pinfunction "EN_3")
@@ -6313,12 +7217,6 @@
 				(ref "IC2")
 				(pin "8")
 				(pinfunction "IN_8")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "1")
-				(pinfunction "Pin_1_1")
 				(pintype "passive")
 			)
 			(node
@@ -6487,6 +7385,28 @@
 		)
 		(net
 			(code "4")
+			(name "/Project Architecture/Connectors/+3.3V_IN")
+			(class "Default")
+			(node
+				(ref "D10")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "FB1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
 			(name "/Project Architecture/Power_Supply/COMP")
 			(class "Default")
 			(node
@@ -6508,7 +7428,7 @@
 			)
 		)
 		(net
-			(code "5")
+			(code "6")
 			(name "/Project Architecture/Power_Supply/FB")
 			(class "Default")
 			(node
@@ -6535,7 +7455,7 @@
 			)
 		)
 		(net
-			(code "6")
+			(code "7")
 			(name "/Project Architecture/Power_Supply/PG")
 			(class "Default")
 			(node
@@ -6557,7 +7477,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "8")
 			(name "/Project Architecture/Power_Supply/PGFB")
 			(class "Default")
 			(node
@@ -6584,7 +7504,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "9")
 			(name "/Project Architecture/Power_Supply/SET")
 			(class "Default")
 			(node
@@ -6612,7 +7532,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "10")
 			(name "/Project Architecture/Power_Supply/SS")
 			(class "Default")
 			(node
@@ -6634,9 +7554,15 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "11")
 			(name "CS")
 			(class "Default")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "2")
@@ -6650,9 +7576,15 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "12")
 			(name "DIN")
 			(class "Default")
+			(node
+				(ref "D6")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "3")
@@ -6667,9 +7599,20 @@
 			)
 		)
 		(net
-			(code "12")
+			(code "13")
 			(name "DOUT")
 			(class "Default")
+			(node
+				(ref "C30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "4")
@@ -6684,7 +7627,7 @@
 			)
 		)
 		(net
-			(code "13")
+			(code "14")
 			(name "GND")
 			(class "Default")
 			(node
@@ -6799,6 +7742,16 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C4")
 				(pin "1")
 				(pintype "passive")
@@ -6825,6 +7778,36 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D10")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "8")
+				(pinfunction "GND_8")
+				(pintype "passive")
+			)
+			(node
 				(ref "D2")
 				(pin "1")
 				(pinfunction "K_1")
@@ -6834,6 +7817,36 @@
 				(ref "D4")
 				(pin "1")
 				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D7")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D8")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D9")
+				(pin "2")
+				(pinfunction "A2_2")
 				(pintype "passive")
 			)
 			(node
@@ -7076,9 +8089,21 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "IN-OUT+")
 			(class "Default")
+			(node
+				(ref "D12")
+				(pin "2")
+				(pinfunction "IO2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "9")
+				(pinfunction "NC9_9")
+				(pintype "passive")
+			)
 			(node
 				(ref "J4")
 				(pin "1")
@@ -7092,9 +8117,21 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "IN-OUT+2")
 			(class "Default")
+			(node
+				(ref "D11")
+				(pin "1")
+				(pinfunction "IO1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "10")
+				(pinfunction "NC10_10")
+				(pintype "passive")
+			)
 			(node
 				(ref "J2")
 				(pin "1")
@@ -7108,9 +8145,21 @@
 			)
 		)
 		(net
-			(code "16")
+			(code "17")
 			(name "IN-OUT-")
 			(class "Default")
+			(node
+				(ref "D12")
+				(pin "1")
+				(pinfunction "IO1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "10")
+				(pinfunction "NC10_10")
+				(pintype "passive")
+			)
 			(node
 				(ref "J4")
 				(pin "2")
@@ -7124,9 +8173,21 @@
 			)
 		)
 		(net
-			(code "17")
+			(code "18")
 			(name "IN-OUT-2")
 			(class "Default")
+			(node
+				(ref "D11")
+				(pin "2")
+				(pinfunction "IO2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "9")
+				(pinfunction "NC9_9")
+				(pintype "passive")
+			)
 			(node
 				(ref "J2")
 				(pin "2")
@@ -7140,7 +8201,7 @@
 			)
 		)
 		(net
-			(code "18")
+			(code "19")
 			(name "MCLK1")
 			(class "Default")
 			(node
@@ -7167,7 +8228,7 @@
 			)
 		)
 		(net
-			(code "19")
+			(code "20")
 			(name "MCLK2")
 			(class "Default")
 			(node
@@ -7188,7 +8249,7 @@
 			)
 		)
 		(net
-			(code "20")
+			(code "21")
 			(name "Net-(C17-Pad1)")
 			(class "Default")
 			(node
@@ -7203,7 +8264,22 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "22")
+			(name "Net-(C31-Pad1)")
+			(class "Default")
+			(node
+				(ref "C31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
 			(name "Net-(D1-A)")
 			(class "Default")
 			(node
@@ -7219,7 +8295,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "24")
 			(name "Net-(D2-A)")
 			(class "Default")
 			(node
@@ -7235,7 +8311,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "25")
 			(name "Net-(D3-A)")
 			(class "Default")
 			(node
@@ -7262,9 +8338,14 @@
 				(pinfunction "2_2")
 				(pintype "passive")
 			)
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "24")
+			(code "26")
 			(name "Net-(D4-A)")
 			(class "Default")
 			(node
@@ -7280,7 +8361,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "27")
 			(name "Net-(Q1-G)")
 			(class "Default")
 			(node
@@ -7296,7 +8377,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "28")
 			(name "Net-(RN1-R1.1)")
 			(class "Default")
 			(node
@@ -7313,7 +8394,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "29")
 			(name "Net-(RN1-R2.1)")
 			(class "Default")
 			(node
@@ -7330,7 +8411,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "30")
 			(name "Net-(RN1-R3.1)")
 			(class "Default")
 			(node
@@ -7347,7 +8428,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "31")
 			(name "Net-(RN1-R4.1)")
 			(class "Default")
 			(node
@@ -7364,7 +8445,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "32")
 			(name "Net-(U1-P2)")
 			(class "Default")
 			(node
@@ -7380,7 +8461,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "33")
 			(name "Net-(U1-~{CS})")
 			(class "Default")
 			(node
@@ -7401,7 +8482,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "34")
 			(name "OUT+")
 			(class "Default")
 			(node
@@ -7427,7 +8508,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "35")
 			(name "OUT+2")
 			(class "Default")
 			(node
@@ -7453,7 +8534,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "36")
 			(name "OUT-")
 			(class "Default")
 			(node
@@ -7479,7 +8560,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "37")
 			(name "OUT-2")
 			(class "Default")
 			(node
@@ -7505,7 +8586,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "38")
 			(name "P3")
 			(class "Default")
 			(node
@@ -7527,9 +8608,15 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "39")
 			(name "SCLK")
 			(class "Default")
+			(node
+				(ref "D9")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "6")
@@ -7544,7 +8631,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "40")
 			(name "SENSE+")
 			(class "Default")
 			(node
@@ -7565,6 +8652,30 @@
 			(node
 				(ref "C7")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "4")
+				(pinfunction "IO4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "7")
+				(pinfunction "NC7_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "5")
+				(pinfunction "IO5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "6")
+				(pinfunction "NC6_6")
 				(pintype "passive")
 			)
 			(node
@@ -7593,7 +8704,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "41")
 			(name "SENSE-")
 			(class "Default")
 			(node
@@ -7604,6 +8715,30 @@
 			(node
 				(ref "C9")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "5")
+				(pinfunction "IO5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "6")
+				(pinfunction "NC6_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "4")
+				(pinfunction "IO4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "D12")
+				(pin "7")
+				(pinfunction "NC7_7")
 				(pintype "passive")
 			)
 			(node
@@ -7632,9 +8767,15 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "42")
 			(name "SYNC")
 			(class "Default")
+			(node
+				(ref "D8")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "J1")
 				(pin "5")
@@ -7649,7 +8790,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "43")
 			(name "unconnected-(U1-AINCOM-Pad10)")
 			(class "Default")
 			(node
@@ -7660,7 +8801,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "44")
 			(name "unconnected-(U1-P0{slash}REFIN2(-)-Pad8)")
 			(class "Default")
 			(node
@@ -7671,7 +8812,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "45")
 			(name "unconnected-(U1-P1{slash}REFIN2(+)-Pad7)")
 			(class "Default")
 			(node
