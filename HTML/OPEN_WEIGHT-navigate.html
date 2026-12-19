@@ -301,9 +301,9 @@ In the broader bench roadmap, this board contributes to the measurement chain us
 | ADC | AD7190, 24-bit sigma-delta |
 | PGA gain range | 1 – 128 |
 | Voltage reference | Ratiometric: REFIN1± = bridge excitation (EXC+/EXC−) — no separate reference IC |
-| Digital interface | SPI — Mode 3 (CPOL=1, CPHA=1), max 5 MHz |
+| Digital interface | SPI — Mode 3 (CPOL=1, CPHA=1), max 3 MHz |
 | Additional SPI signal | SYNC — filter reset / multi-device synchronization |
-| Clock | 4.9152 MHz ceramic resonator (Y2) on MCLK1/MCLK2 |
+| Clock | AD7190 internal clock, 4.92 MHz ±4 % (CLK1 = 1, CLK0 = 0, power-on default). Optional 4.9152 MHz ceramic resonator Y2 with C24/C25, not in the JLCPCB order files |
 | Load cell excitation control | Q1 SI2303 P-MOS high-side switch, gate driven by AD7190 **P3** (GPOCON register); low side through **BPDSW** |
 | Sensor type | 2 × 4-wire Wheatstone bridge (AIN1/AIN2 and AIN3/AIN4) |
 | Full-scale input (gain 128) | ±VREF/128 = ±39 mV with 5 V excitation |
@@ -321,7 +321,8 @@ Power chain: **+3.3 V (host) → TPS61086 → +6 V → LT3042 → +5VA → AD719
 | **LT3042 total input load** | **+6V** | **~21 mA** | **~126 mW** |
 | AD7190 digital (DVDD) | +3.3V | ~1 mA | ~3.3 mW |
 | TPS61086 input (η ≈ 85–90 % at this load) | **+3.3V** | **~45–50 mA** | **~148–165 mW** |
-| **Board total estimated** | **+3.3V** | **~46–51 mA** | **~151–168 mW** |
+| **Board total estimated, without LEDs** | **+3.3V** | **~46–51 mA** | **~151–168 mW** |
+| **Board total simulated, with LEDs D1 and D4** | **+3.3V** | **66.5 mA** | **220 mW** |
 
 > **Note:** Load cell excitation current depends on bridge resistance. The estimate above assumes a 350 Ω full bridge at 5 V excitation (~14 mA). A 1000 Ω bridge draws ~5 mA instead, reducing total board consumption significantly. TPS61086 efficiency is estimated from the datasheet curve at Vin=3.3 V, Vout=6 V. Always measure at your specific operating point using the **+3.3V** test point TP4 on Page 4.
 
@@ -331,6 +332,7 @@ Power chain: **+3.3 V (host) → TPS61086 → +6 V → LT3042 → +5VA → AD719
 | --- | --- |
 | Project name | OPEN_WEIGHT |
 | Board name | AD7190 |
+| Board version | V2.0, printed on the top silkscreen |
 | Parent project | OPEN THRUST LAB |
 | CAD tool | KiCad 10 |
 | Automation tooling | KiBot + GitHub Actions |
@@ -340,6 +342,74 @@ Power chain: **+3.3 V (host) → TPS61086 → +6 V → LT3042 → +5VA → AD719
 | Fabrication target | JLCPCB 4-layer, JLC04161H-7628, 1.6 mm (rules in `OPEN_WEIGHT.kicad_dru`) |
 | Repository status | In active development |
 | Hardware licence | CERN-OHL-P v2 |
+
+***
+
+## PERFORMANCE (V2.0)
+
+V1.0 has been built and works. The figures below are for **V2.0** and come from simulations and datasheets: none of them has been measured yet. Grams assume a 2 mV/V load cell under 5 V, so 10 mV at full load.
+
+### Noise and resolution
+
+Gain 128, sinc4 filter. The total adds the thermal noise of the input resistors and of a 350 Ω bridge to the [AD7190 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/AD7190.pdf) values.
+
+| Output rate | AD7190 (nV rms) | Total, estimated (nV rms) | On a 100 kg cell (g rms) | Noise-free counts |
+| --- | --- | --- | --- | --- |
+| 4.7 Hz | 8.5 | 9 | 0.09 | 167,000 |
+| 10 Hz | 11.5 | 12 | 0.12 | 122,000 |
+| 50 Hz | 28 | 30 | 0.30 | 51,000 |
+| 150 Hz | 48 | 51 | 0.51 | 30,000 |
+| 300 Hz | 67 | 72 | 0.72 | 21,000 |
+| 960 Hz | 121 | 129 | 1.3 | 12,000 |
+
+Boost noise at the AD7190 inputs, shield H5 fitted with its cover. The digital filter normally removes it; the table is the worst case, when the boost frequency falls on a multiple of 307 kHz.
+
+| Worst case | Channel 1 (J4) | Channel 2 (J2) |
+| --- | --- | --- |
+| 1.2 MHz, without the stray field of L1 | 10 nV rms | 11 nV rms |
+| 1.2 MHz, if all the energy of L1 leaked (upper bound) | 18 nV rms | 220 nV rms |
+| All harmonics, without the stray field of L1 | 22 nV rms | 68 nV rms |
+
+### Accuracy
+
+| Error | Value | Removed by |
+| --- | --- | --- |
+| AD7190 nonlinearity | ±5 ppm typical, ±15 ppm max of the input range | Multi-point calibration |
+| Offset drift | ±5 nV/°C (0.05 g/°C on 100 kg) | Tare, or chop mode |
+| Gain drift | ±1 ppm/°C (0.1 g/°C at 100 kg) | New calibration |
+| Leakage of the ESD parts D11 / D12 | 0.2 ppm typical, 175 ppm worst case | Tare |
+| 50 Hz rejection at 10 Hz, internal clock | 100 dB minimum (120 dB with a crystal) | - |
+
+### Temperature
+
+| Board at 25 °C ambient | 1 cell, open air | 2 cells, small closed box |
+| --- | --- | --- |
+| Power lost | 140 mW | 178 mW |
+| Board average | 27.9 °C | 32.1 °C |
+| Hottest point | 29.7 °C | 33.9 °C |
+| Between the two signal pins of a connector | 0.07 °C | 0.12 °C |
+
+Board temperature under the parts. The snubber R19/C31 (about 20 mW) is not included.
+
+<p align="center">
+  <img alt="Board temperature" src="../Images/Simulation/thermal_map.png" width="70%">
+</p>
+
+### EMC estimate
+
+Margin below EN 55011 class B, 30 to 300 MHz, within about ±10 dB. It is not a compliance test.
+
+| Source | Margin |
+| --- | --- |
+| +3.3 V ripple on the J1 cable | +35 dB |
+| Boost current loop | +28 dB |
+| SPI, 20 cm cable, 100 Ω + 100 pF on the host side | +14 dB |
+| Switch node and L1 | +6 dB |
+| SPI, 1 m cable, no filter | **−16 dB** |
+
+**To stay under the limit: J1 cable of 20 cm at most, and 100 Ω + 100 pF on SCLK and DIN on the host board.** Conducted emissions, radio immunity, fast transients and surges were not studied.
+
+A 4 kV contact discharge on an SPI wire of J1 puts 14.8 A into the AD7190 without protection and 0.1 to 0.3 A with D5 to D10 (simulated).
 
 ***
 
@@ -434,6 +504,8 @@ Or open any `.asc` in LTspice and press *Run*. Simulation 03 switches at 1.2 MHz
 ***
 
 ## LAYOUT COUPLING (openEMS)
+
+> These results are for the V1.0 layout. For V2.0, see [Performance](#performance-v20).
 
 The routed copper is simulated with the **openEMS 0.0.36** field solver (FDTD) in [`Simulation/openEMS/`](Simulation/openEMS), to find what the boost stage leaves on the AD7190 inputs through the layout itself. The four copper layers are taken from the KiCad board and one source of the boost stage is driven at a time:
 
@@ -534,7 +606,7 @@ J4 → AIN1/AIN2, J2 → AIN3/AIN4. Both channels measure **V(pin 2) − V(pin 1
 | 3 | DIN | Input | Serial data to AD7190 (100 Ω series, RN1) |
 | 4 | DOUT/RDY | Output | Serial data from AD7190; also goes low when a conversion is ready |
 | 5 | SYNC | Input | Active low — resets the digital filter; tie high if unused |
-| 6 | SCLK | Input | SPI clock, max 5 MHz |
+| 6 | SCLK | Input | SPI clock, max 3 MHz |
 | 7 | GND | — | Common ground |
 
 > ⚠️ SPI Mode 3 only (CPOL=1, CPHA=1). There is no separate DRDY pin: poll DOUT/RDY with CS low.
@@ -778,8 +850,8 @@ The CI pipeline (`.github/workflows/ci.yaml`) runs KiBot on every push to `dev` 
 | Output always at full-scale | SIG+ / SIG− swapped | Swap the two signal wires |
 | Garbage SPI readings | SPI mode mismatch | Set host to Mode 3 (CPOL=1, CPHA=1) |
 | Readings drift over time | No internal cal after power-on | Re-run zero-scale + full-scale internal calibration |
-| DOUT/RDY never goes low | Resonator not oscillating | Reflow Y2 (4.9152 MHz resonator) |
-| SPI reads 0xFF | CS̄ stuck high or SCLK too fast | Check CS̄ GPIO; reduce SCLK to ≤ 5 MHz |
+| DOUT/RDY never goes low | No master clock | Select the internal clock (CLK1 = 1, CLK0 = 0); the crystal setting only works with Y2, C24 and C25 fitted |
+| SPI reads 0xFF | CS̄ stuck high or SCLK too fast | Check CS̄ GPIO; reduce SCLK to ≤ 3 MHz |
 | 50/60 Hz interference | ODR too high or wrong filter | Use SINC4 + FS = 0x00A (10 Hz ODR) |
 | +5VA absent at power-on | TPS61086 not switching | Verify +3.3V_IN; check inductor L1 solder joints |
 | +5VA present but noisy | LT3042 SET pin cap issue | Reflow solid tantalum cap on SET pin (Page 5) |
