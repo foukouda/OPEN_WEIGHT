@@ -43,6 +43,7 @@ import argparse
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 
@@ -656,9 +657,10 @@ def main():
                 os.makedirs(RUN, exist_ok=True)
                 xml = os.path.join(RUN, 'model_%s.xml' % name)
                 csx.Write2XML(xml)
-                os.system('"%s" "%s"' % (AppCSXCAD_BIN, xml))
+                subprocess.run([AppCSXCAD_BIN, xml])
                 continue
             if not args.post_only:
+                os.makedirs(RUN, exist_ok=True)     # openEMS 0.37 no longer creates the parent folder
                 t0 = time.time()
                 fdtd.Run(sim, cleanup=True, verbose=1, numThreads=args.threads)
                 print('%s: simulated in %.1f min' % (name, (time.time() - t0) / 60), flush=True)

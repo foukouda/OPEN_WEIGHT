@@ -1,0 +1,5 @@
+run/
+__pycache__/
+*.raw
+*.log
+*.net

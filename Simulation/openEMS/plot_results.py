@@ -137,7 +137,11 @@ def plot_coupling(res):
 def field(case, name):
     """|E| of a frequency-domain dump, as (x, y, z in mm, magnitude[z, y, x])."""
     with h5py.File(os.path.join(RUN, case, name + ".h5"), "r") as f:
-        e = f["FieldData/FD/f0_real"][...] + 1j * f["FieldData/FD/f0_imag"][...]
+        fd = f["FieldData/FD"]
+        if "f0" in fd:      # openEMS 0.37: one complex dataset, stored [component, x, y, z]
+            e = fd["f0"][...].transpose(0, 3, 2, 1)
+        else:               # up to 0.0.36: two real ones, stored [component, z, y, x]
+            e = fd["f0_real"][...] + 1j * fd["f0_imag"][...]
         mesh = [f["Mesh"][a][...] * 1e3 for a in "xyz"]
     return mesh, np.sqrt((np.abs(e) ** 2).sum(0))
 

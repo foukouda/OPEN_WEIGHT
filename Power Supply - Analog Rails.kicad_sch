@@ -4444,7 +4444,7 @@
 				)
 			)
 		)
-		(property "Value" "100Ω"
+		(property "Value" "680Ω"
 			(at 58.42 92.71 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10456,4 +10456,247 @@
 		)
 		(uuid "4f44bc7a-ce3b-4fc7-90fc-7c747e6d3906")
 	)
+	(symbol
+		(lib_id "OPEN_WEIGHT:R")
+		(at 134.62 72.39 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a97c2022-8757-5ec4-bda9-09d547d28bb3")
+		(property "Reference" "R19"
+			(at 134.62 69.85 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "4.7Ω"
+			(at 134.62 72.39 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Footprint" "OPEN_WEIGHT:R_0402_1005Metric"
+			(at 134.62 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "200b3c1c-92a0-50fe-9270-e9b11a97c1ee")
+		)
+		(pin "1"
+			(uuid "0cfabf89-863d-556c-9cdc-6aeda718056d")
+		)
+		(instances
+			(project "OPEN_WEIGHT"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "OPEN_WEIGHT:C")
+		(at 144.78 72.39 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf0c9ee6-86b7-5550-a726-42437c50be3c")
+		(property "Reference" "C31"
+			(at 144.78 69.088 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "470pF"
+			(at 144.78 76.2 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "OPEN_WEIGHT:C_0402_1005Metric"
+			(at 144.78 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 144.78 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "71943bb1-5995-5879-af4b-8a3bfb2acf89")
+		)
+		(pin "1"
+			(uuid "1a7d4846-3424-536e-9e21-af8bdda93316")
+		)
+		(instances
+			(project "OPEN_WEIGHT"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 152.4 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c60239d8-b97b-5d95-b8cb-91af86ebd176")
+		(property "Reference" "#PWR0214"
+			(at 152.4 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 152.4 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 152.4 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 152.4 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 107.95 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8e122558-053a-5557-abd4-566c97ee9cb2")
+		)
+		(instances
+			(project "OPEN_WEIGHT"
+				(path "/f9e05184-c88b-4a88-ae9c-ab2bdb32be7c/c5103ceb-5325-4a84-a025-9638a412984e/d6110ee2-516c-48c1-b80a-d0f1701ed49f"
+					(reference "#PWR0214")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 123.19 72.39) (xy 130.81 72.39)) (stroke (width 0) (type default)) (uuid "f6d5a578-e7ad-5f5e-8ad5-bde2f1b52d56"))
+	(wire (pts (xy 138.43 72.39) (xy 140.97 72.39)) (stroke (width 0) (type default)) (uuid "7112f6c8-29a0-5b6a-9fb6-bcadd65663a6"))
+	(wire (pts (xy 148.59 72.39) (xy 152.4 72.39)) (stroke (width 0) (type default)) (uuid "96643dd0-5207-5a39-9ea7-0389a5540c04"))
+	(wire (pts (xy 152.4 72.39) (xy 152.4 73.66)) (stroke (width 0) (type default)) (uuid "ce4f93c5-0380-5c9f-8f91-063d4ee10f8c"))
+	(text "Filtre RC du boost : amortit le nœud SW.\nValeurs à ajuster à la mesure." (exclude_from_sim no) (at 128.27 64.77 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a82b3629-68b8-5717-b0c4-6ebf4823bf2d"))
 )

@@ -1,0 +1,354 @@
+{
+ "chaleur": {
+  "ambiante_C": 25,
+  "cas": [
+   {
+    "nom": "1 cellule, air libre",
+    "h": 10,
+    "capot": {
+     "ref": "H5",
+     "air_mm": 3
+    },
+    "pertes_mW": {
+     "IC2.11": 24,
+     "D3": 10,
+     "L1": 6,
+     "R3": 3.3,
+     "D1": 4,
+     "R16": 16.6,
+     "D4": 9.3,
+     "U2": 39,
+     "U1": 28.1
+    }
+   },
+   {
+    "nom": "2 cellules, petit boîtier fermé",
+    "h": 5,
+    "capot": {
+     "ref": "H5",
+     "air_mm": 3
+    },
+    "pertes_mW": {
+     "IC2.11": 36.6,
+     "D3": 15.3,
+     "L1": 9.2,
+     "R3": 3.3,
+     "D1": 4,
+     "R16": 16.6,
+     "D4": 9.3,
+     "U2": 54,
+     "U1": 30
+    }
+   }
+  ],
+  "limites_C": {
+   "IC2": 85,
+   "U2": 85,
+   "U1": 85,
+   "D1": 70
+  },
+  "paires": [
+   [
+    "J2.1",
+    "J2.2"
+   ],
+   [
+    "J4.1",
+    "J4.2"
+   ]
+  ]
+ },
+ "alimentation": {
+  "tension_V": 3.3,
+  "r_source_ohm": 0.02,
+  "cable_m": [
+   0.2,
+   1
+  ],
+  "ferrite": {
+   "l_uH": 1.2,
+   "r_ohm": 600,
+   "rdc_ohm": 0.15
+  },
+  "condensateurs": [
+   {
+    "uF": 10,
+    "esr_mohm": 5
+   },
+   {
+    "uF": 0.1,
+    "esr_mohm": 20
+   },
+   {
+    "uF": 10,
+    "esr_mohm": 5
+   },
+   {
+    "uF": 1,
+    "esr_mohm": 10
+   }
+  ],
+  "charge_ohm": 50,
+  "limite_V": 7
+ },
+ "ondulation": {
+  "frequence_MHz": 1.2,
+  "harmoniques_mA": [
+   75.4,
+   25.5,
+   1.62
+  ]
+ },
+ "esd": {
+  "niveau_kV": 4,
+  "limite_A": 1,
+  "tvs": {
+   "vf_V": 6,
+   "r_ohm": 0.4,
+   "l_nH": 0.5
+  },
+  "broches": {
+   "J1 SPI": {
+    "rail_V": 3.3,
+    "reseau": [
+     "Lt p a 3n",
+     "R1 a b 100",
+     "Lu b q 5n",
+     "Cp q 0 5p"
+    ]
+   },
+   "J4 signal": {
+    "rail_V": 5,
+    "reseau": [
+     "Lt p a 3.5n",
+     "R1 a b 100",
+     "X1 b 0 cap c=10n",
+     "X2 b m cap c=100n",
+     "X3 m 0 cap c=10n",
+     "Rb m 0 450",
+     "Lu b q 2.5n",
+     "Cp q 0 5p"
+    ]
+   },
+   "J4 SENSE+": {
+    "rail_V": 5,
+    "reseau": [
+     "Lt p b 6n",
+     "X1 b 0 cap c=100n",
+     "X2 b 0 cap c=100n",
+     "X3 b 0 cap c=10n",
+     "Lu b q 4n",
+     "Cp q 0 5p",
+     "Rq b r5 0.19",
+     "Vr r5 0 5"
+    ]
+   },
+   "J4 SENSE-": {
+    "rail_V": 5,
+    "reseau": [
+     "Lt p b 8n",
+     "X1 b 0 cap c=10n",
+     "X2 b n cap c=100n",
+     "X3 n 0 cap c=200n",
+     "Lu b q 4n",
+     "Cp q 0 5p",
+     "Rsw q 0 10"
+    ]
+   }
+  }
+ },
+ "bus": {
+  "tension_V": 3.3,
+  "frequence_MHz": 1,
+  "front_ns": 10,
+  "cable_m": [
+   0.2,
+   1,
+   2
+  ],
+  "retard_max_ns": 80,
+  "setup_ns": 10,
+  "sortie_carte": {
+   "r_ohm": 150,
+   "c_pF": 117
+  },
+  "filtre_hote": {
+   "r_ohm": 100,
+   "c_pF": 100
+  }
+ },
+ "champ": {
+  "masse": "GND",
+  "rails": [
+   "+5VA",
+   "+3.3V",
+   "+6V"
+  ],
+  "maille_mm": 0.2,
+  "capot": {
+   "ref": "H5",
+   "hauteur_mm": 3,
+   "ferme": true
+  },
+  "sources": {
+   "noeud SW": {
+    "type": "tension",
+    "pastille": "IC2.6",
+    "frequence_MHz": 1.2,
+    "raw": {
+     "fichier": "LTspice/03_Power_Ripple.raw",
+     "trace": "v(sw)",
+     "debut_ms": 2,
+     "fin_ms": 6
+    }
+   },
+   "boucle de sortie": {
+    "type": "courant",
+    "pastille": "IC2.6",
+    "boucle": [
+     "D3",
+     "C19",
+     "C20",
+     "C16"
+    ],
+    "frequence_MHz": 1.2,
+    "raw": {
+     "fichier": "LTspice/03_Power_Ripple.raw",
+     "trace": "i(l1)",
+     "debut_ms": 2,
+     "fin_ms": 6,
+     "quand": {
+      "trace": "v(sw)",
+      "plus_de": 3
+     }
+    }
+   },
+   "boucle d'entrée": {
+    "type": "courant",
+    "pastille": "IC2.6",
+    "boucle": [
+     "L1",
+     "C21",
+     "C22",
+     "C1",
+     "C2"
+    ],
+    "hauteurs_mm": {
+     "L1": 1.65
+    },
+    "frequence_MHz": 1.2,
+    "raw": {
+     "fichier": "LTspice/03_Power_Ripple.raw",
+     "trace": "i(l1)",
+     "debut_ms": 2,
+     "fin_ms": 6
+    }
+   },
+   "fuite de L1": {
+    "type": "bobine",
+    "piece": "L1",
+    "taille_mm": [
+     6.2,
+     5.9,
+     3.3
+    ],
+    "l_uH": 4.7,
+    "frequence_MHz": 1.2,
+    "raw": {
+     "fichier": "LTspice/03_Power_Ripple.raw",
+     "trace": "i(l1)",
+     "debut_ms": 2,
+     "fin_ms": 6
+    }
+   }
+  },
+  "victimes": {
+   "CH1 IN+": {
+    "pastille": "R4.1",
+    "fermee_par": [
+     "J4.1"
+    ],
+    "r_ohm": 175,
+    "filtre": {
+     "r_ohm": 200,
+     "c_nF": 105
+    }
+   },
+   "CH1 IN-": {
+    "pastille": "R5.1",
+    "fermee_par": [
+     "J4.2"
+    ],
+    "r_ohm": 175,
+    "filtre": {
+     "r_ohm": 200,
+     "c_nF": 105
+    }
+   },
+   "CH1 AIN": {
+    "entre": [
+     "U1.12",
+     "U1.11"
+    ],
+    "fermee_par": [
+     "C28",
+     "C27",
+     "C29"
+    ],
+    "r_ohm": 100,
+    "c_nF": 10
+   },
+   "CH2 IN+": {
+    "pastille": "R2.1",
+    "fermee_par": [
+     "J2.1"
+    ],
+    "r_ohm": 175,
+    "filtre": {
+     "r_ohm": 200,
+     "c_nF": 105
+    }
+   },
+   "CH2 IN-": {
+    "pastille": "R1.1",
+    "fermee_par": [
+     "J2.2"
+    ],
+    "r_ohm": 175,
+    "filtre": {
+     "r_ohm": 200,
+     "c_nF": 105
+    }
+   },
+   "CH2 AIN": {
+    "entre": [
+     "U1.13",
+     "U1.14"
+    ],
+    "fermee_par": [
+     "C6",
+     "C10",
+     "C8"
+    ],
+    "r_ohm": 100,
+    "c_nF": 10
+   },
+   "SENSE+": {
+    "pastille": "U1.15",
+    "fermee_par": [
+     "C7",
+     "C11",
+     "C23"
+    ],
+    "r_ohm": 0.2
+   },
+   "SENSE-": {
+    "pastille": "U1.16",
+    "fermee_par": [
+     "C9"
+    ],
+    "r_ohm": 3
+   }
+  }
+ }
+}

@@ -34,6 +34,8 @@ def load(case, name):
         keys = sorted(td)
         t = np.array([td[k].attrs["time"][0] for k in keys]) * 1e9
         mag = np.stack([np.sqrt((td[k][...] ** 2).sum(0)) for k in keys])
+        if "d_order" in td[keys[0]].attrs:      # openEMS 0.37 stores [component, x, y, z], before it was [component, z, y, x]
+            mag = mag.transpose(0, 3, 2, 1)
     return mesh, t, mag
 
 

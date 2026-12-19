@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><title>OPEN_WEIGHT</title>
+<defs><path id="h" d="M142.0 512.0A370 370 0 0 1 882.0 512.0"/><path id="b" d="M66.0 512.0A446 446 0 0 0 958.0 512.0"/></defs>
+<circle cx="512" cy="512" r="506" fill="#000"/><circle cx="512" cy="512" r="481" fill="none" stroke="#fff" stroke-width="18"/>
+<path d="M684.4 142.2A408 408 0 0 1 746.0 846.2M278.0 846.2A408 408 0 0 1 339.6 142.2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="16"/>
+<text font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="8" text-anchor="middle" fill="#fff"><textPath href="#h" startOffset="50%">OPEN</textPath></text>
+<text font-family="Montserrat,'Segoe UI',Arial,sans-serif" font-weight="700" font-size="104" letter-spacing="8" text-anchor="middle" fill="#2f9bff"><textPath href="#b" startOffset="50%">WEIGHT</textPath></text>
+<g transform="translate(512 512) scale(1.04) translate(-512 -512)"><circle cx="512" cy="330" r="62" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#fff" stroke-width="30"/><path d="M400 396H624a30 30 0 0 1 29 23L716 688a36 36 0 0 1-35 44H343a36 36 0 0 1-35-44L371 419a30 30 0 0 1 29-23Z" fill="#000" stroke="#fff" stroke-width="30" stroke-linejoin="round"/><path d="M512 474V650M440 582l72 72 72-72" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke="#2f9bff" stroke-width="37.5"/></g></svg>
